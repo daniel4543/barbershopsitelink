@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>ברברשופ ✂️</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+/* ═══════════════════════════════
+   REAL LIQUID GLASS — CSS
+═══════════════════════════════ */
+:root {
+  --c1: #b8d4ff;
+  --c2: #d4b8ff;
+  --c3: #ffd4b8;
+  --c4: #b8ffd4;
+
+  --glass-tint:    rgba(255,255,255,0.18);
+  --glass-border:  rgba(255,255,255,0.55);
+  --glass-shine:   rgba(255,255,255,0.7);
+  --glass-shadow:  rgba(60,80,160,0.18);
+  --glass-inner:   rgba(255,255,255,0.9);
+
+  --label:   #0d0d1a;
+  --label2:  #2c2c3e;
+  --label3:  #636375;
+  --label4:  #aeaeb8;
+  --sep:     rgba(0,0,0,0.07);
+  --fill:    rgba(255,255,255,0.35);
+
+  --blue:    #0071e3;
+  --blue2:   #0090ff;
+  --green:   #28c840;
+  --red:     #ff3b30;
+  --orange:  #ff9500;
+  --purple:  #8040ff;
+
+  --r-xl: 28px;
+  --r-lg: 20px;
+  --r-md: 14px;
+  --blur: blur(40px) saturate(2.2) brightness(1.05);
+}
+[data-theme="dark"] {
+  --c1: #0a1a3a;
+  --c2: #1a0a3a;
+  --c3: #2a0a08;
+  --c4: #0a2a1a;
+
+  --glass-tint:    rgba(255,255,255,0.07);
+  --glass-border:  rgba(255,255,255,0.13);
+  --glass-shine:   rgba(255,255,255,0.12);
+  --glass-shadow:  rgba(0,0,0,0.5);
+  --glass-inner:   rgba(255,255,255,0.08);
+
+  --label:   #f0f0f8;
+  --label2:  #d0d0e0;
+  --label3:  #9090a8;
+  --label4:  #505068;
+  --sep:     rgba(255,255,255,0.08);
+  --fill:    rgba(255,255,255,0.06);
+  --blue2:   #409cff;
+  --green:   #32d64a;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+body {
+  font-family:'Heebo',-apple-system,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:24px 16px 80px;
+  position:relative;
+  transition:background 0.6s;
+}
+
+/* ─── MESH GRADIENT BG ─── */
+.bg-mesh {
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 15%, var(--c1) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 55% at 90% 80%, var(--c2) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 50% 50%, var(--c3) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 20%, var(--c4) 0%, transparent 50%),
+    white;
+  transition:all 0.6s;
+}
+[data-theme="dark"] .bg-mesh {
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 15%, var(--c1) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 55% at 90% 80%, var(--c2) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 50% 50%, var(--c3) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 20%, var(--c4) 0%, transparent 50%),
+    #080818;
+}
+
+/* Floating blobs */
+.blob {
+  position:fixed;border-radius:50%;pointer-events:none;z-index:0;
+  mix-blend-mode:multiply;
+  filter:blur(60px);opacity:0.55;
+}
+[data-theme="dark"] .blob { mix-blend-mode:screen; opacity:0.35; }
+.blob1{width:400px;height:400px;background:radial-gradient(circle,#a8c8ff,transparent 70%);top:-120px;right:-100px;animation:b1 12s ease-in-out infinite alternate;}
+.blob2{width:320px;height:320px;background:radial-gradient(circle,#c8a8ff,transparent 70%);bottom:0;left:-80px;animation:b2 10s ease-in-out infinite alternate;}
+.blob3{width:240px;height:240px;background:radial-gradient(circle,#ffc8a8,transparent 70%);top:40%;left:55%;animation:b3 8s ease-in-out infinite alternate;}
+@keyframes b1{to{transform:translate(-60px,80px)scale(1.2)}}
+@keyframes b2{to{transform:translate(50px,-60px)scale(0.8)}}
+@keyframes b3{to{transform:translate(-30px,40px)scale(1.15)}}
+
+/* ─── REAL LIQUID GLASS ─── */
+.glass {
+  position:relative;
+  background: var(--glass-tint);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 0 var(--glass-shine) inset,
+    0 -1px 0 0 rgba(0,0,0,0.04) inset,
+    0 28px 80px var(--glass-shadow),
+    0 8px 20px rgba(0,0,0,0.06);
+}
+/* Specular highlight strip */
+.glass::before {
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:50%;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.28) 0%,
+    rgba(255,255,255,0.06) 60%,
+    transparent 100%
+  );
+  border-radius: var(--r-xl) var(--r-xl) 50% 50% / var(--r-xl) var(--r-xl) 30px 30px;
+  pointer-events:none;z-index:1;
+}
+/* Edge glow */
+.glass::after {
+  content:'';
+  position:absolute;inset:0;
+  background: radial-gradient(ellipse 80% 30% at 50% 0%, rgba(255,255,255,0.22), transparent 70%);
+  pointer-events:none;z-index:1;
+  border-radius: inherit;
+}
+
+/* ─── THEME SWITCHER — PURE LIQUID GLASS ─── */
+.theme-switcher {
+  position:fixed;top:20px;left:20px;z-index:1000;
+  padding:5px;
+  display:flex;align-items:center;gap:2px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.12));
+  backdrop-filter: blur(40px) saturate(2.5) brightness(1.1);
+  -webkit-backdrop-filter: blur(40px) saturate(2.5) brightness(1.1);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 99px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.8) inset,
+    0 -1px 0 rgba(0,0,0,0.03) inset,
+    0 0 0 0.5px rgba(255,255,255,0.3) inset,
+    0 20px 40px rgba(80,100,180,0.2),
+    0 4px 10px rgba(0,0,0,0.08);
+  overflow:hidden;
+}
+[data-theme="dark"] .theme-switcher {
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04));
+  border-color: rgba(255,255,255,0.15);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.15) inset,
+    0 20px 40px rgba(0,0,0,0.4),
+    0 4px 10px rgba(0,0,0,0.3);
+}
+/* glass pill inside switcher */
+.theme-switcher::before {
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:55%;
+  background:linear-gradient(180deg,rgba(255,255,255,0.45) 0%,transparent 100%);
+  border-radius:99px 99px 50% 50%;
+  pointer-events:none;
+}
+.theme-btn {
+  position:relative;z-index:1;
+  background:none;border:none;cursor:pointer;
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;transition:all 0.3s cubic-bezier(0.34,1.5,0.64,1);
+  color:var(--label3);
+}
+.theme-btn.active {
+  background: linear-gradient(135deg,rgba(255,255,255,0.7),rgba(255,255,255,0.3));
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.9);
+  color:var(--label);
+  box-shadow:
+    0 2px 0 rgba(255,255,255,0.9) inset,
+    0 4px 14px rgba(80,120,200,0.25),
+    0 2px 6px rgba(0,0,0,0.1);
+  transform:scale(1.08);
+}
+[data-theme="dark"] .theme-btn.active {
+  background:linear-gradient(135deg,rgba(255,255,255,0.18),rgba(255,255,255,0.06));
+  border-color:rgba(255,255,255,0.2);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.15) inset, 0 4px 14px rgba(0,0,0,0.5);
+}
+
+/* ─── LAYOUT ─── */
+.app{position:relative;z-index:2;width:100%;max-width:430px;}
+
+/* ─── SCREENS ─── */
+.screen{display:none;animation:screenIn 0.45s cubic-bezier(0.34,1.4,0.64,1) both;}
+.screen.active{display:block;}
+@keyframes screenIn{from{opacity:0;transform:scale(0.93)translateY(24px)}to{opacity:1;transform:none}}
+
+/* ─── SPLASH ─── */
+.splash-wrap{
+  min-height:calc(100vh - 100px);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;gap:0;padding:0 4px;
+}
+.splash-logo {
+  width:110px;height:110px;
+  background: linear-gradient(145deg,rgba(0,113,227,0.75),rgba(128,64,255,0.8));
+  border-radius:32px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:52px;margin:0 auto 28px;
+  border:1px solid rgba(255,255,255,0.55);
+  box-shadow:
+    0 2px 0 rgba(255,255,255,0.4) inset,
+    0 -1px 0 rgba(0,0,0,0.1) inset,
+    0 28px 70px rgba(0,90,220,0.4),
+    0 6px 20px rgba(0,0,0,0.12);
+  animation:logoFloat 3.5s ease-in-out infinite;
+}
+@keyframes logoFloat{0%,100%{transform:translateY(0)rotate(-2deg)}50%{transform:translateY(-10px)rotate(2deg)}}
+
+.splash-title{
+  font-size:44px;font-weight:900;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--purple) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:-1.5px;margin-bottom:8px;
+}
+[data-theme="dark"] .splash-title{
+  background:linear-gradient(135deg,#60b0ff,#c090ff);
+  -webkit-background-clip:text;background-clip:text;
+}
+.splash-sub{font-size:16px;color:var(--label3);font-weight:400;margin-bottom:40px;line-height:1.6;}
+
+.features-card{width:100%;margin-bottom:28px;}
+.feat-row{
+  display:flex;align-items:center;gap:14px;
+  padding:13px 20px;border-bottom:1px solid var(--sep);
+}
+.feat-row:last-child{border-bottom:none;}
+.feat-ico{
+  width:40px;height:40px;border-radius:13px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+}
+.feat-ico.b{background:linear-gradient(135deg,rgba(0,113,227,0.18),rgba(0,113,227,0.06));}
+.feat-ico.g{background:linear-gradient(135deg,rgba(40,200,64,0.18),rgba(40,200,64,0.06));}
+.feat-ico.o{background:linear-gradient(135deg,rgba(255,149,0,0.18),rgba(255,149,0,0.06));}
+.feat-ico.p{background:linear-gradient(135deg,rgba(128,64,255,0.18),rgba(128,64,255,0.06));}
+.feat-txt{font-size:13px;color:var(--label3);font-weight:500;text-align:right;line-height:1.4;}
+.feat-txt strong{display:block;font-size:14px;color:var(--label);font-weight:700;margin-bottom:1px;}
+
+/* ─── REGISTRATION ─── */
+.reg-header{text-align:center;padding:28px 0 16px;}
+.reg-logo{font-size:38px;margin-bottom:10px;}
+.reg-title{font-size:24px;font-weight:900;color:var(--label);letter-spacing:-0.5px;margin-bottom:4px;}
+.reg-sub{font-size:14px;color:var(--label3);}
+
+.field-group{margin-bottom:12px;}
+.field-label{font-size:12px;font-weight:700;color:var(--label3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;padding:0 2px;}
+.field-wrap {
+  display:flex;align-items:center;
+  background:rgba(255,255,255,0.45);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.65);
+  border-radius:var(--r-md);
+  box-shadow:0 2px 0 rgba(255,255,255,0.8) inset, 0 4px 14px rgba(0,0,0,0.07);
+  overflow:hidden;
+  transition:all 0.2s;
+}
+[data-theme="dark"] .field-wrap {
+  background:rgba(255,255,255,0.07);
+  border-color:rgba(255,255,255,0.12);
+  box-shadow:0 2px 0 rgba(255,255,255,0.06) inset, 0 4px 14px rgba(0,0,0,0.2);
+}
+.field-wrap:focus-within {
+  border-color:rgba(0,113,227,0.5);
+  box-shadow:0 2px 0 rgba(255,255,255,0.8) inset, 0 0 0 3px rgba(0,113,227,0.14), 0 4px 14px rgba(0,0,0,0.07);
+}
+.field-ico{width:44px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.field-inp{
+  flex:1;background:none;border:none;outline:none;
+  font-family:'Heebo',sans-serif;font-size:16px;font-weight:500;
+  color:var(--label);padding:13px 0 13px 14px;text-align:right;
+}
+.field-inp::placeholder{color:var(--label4);}
+
+/* phone row with flag */
+.phone-prefix{
+  display:flex;align-items:center;gap:6px;
+  padding:13px 14px;border-left:1px solid var(--sep);
+  font-size:14px;font-weight:600;color:var(--label3);flex-shrink:0;cursor:pointer;
+}
+
+/* ─── MAIN APP ─── */
+.app-hero {
+  border-radius:var(--r-xl);margin-bottom:14px;
+  padding:26px 24px 22px;
+  background:linear-gradient(145deg,rgba(0,113,227,0.72),rgba(100,60,220,0.78));
+  border:1px solid rgba(255,255,255,0.35);
+  box-shadow:
+    0 2px 0 rgba(255,255,255,0.25) inset,
+    0 -1px 0 rgba(0,0,0,0.08) inset,
+    0 24px 70px rgba(0,70,200,0.35);
+  position:relative;overflow:hidden;
+}
+.app-hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:55%;
+  background:linear-gradient(180deg,rgba(255,255,255,0.2),transparent);
+  border-radius:var(--r-xl) var(--r-xl) 50% 50%;pointer-events:none;
+}
+.hero-row{display:flex;align-items:center;justify-content:space-between;}
+.hero-title{font-size:30px;font-weight:900;color:#fff;letter-spacing:-0.5px;}
+.hero-sub{font-size:13px;color:rgba(255,255,255,0.72);font-weight:500;margin-top:4px;}
+.hero-ico{
+  width:52px;height:52px;background:rgba(255,255,255,0.2);border-radius:18px;
+  display:flex;align-items:center;justify-content:center;font-size:26px;
+  border:1px solid rgba(255,255,255,0.3);
+}
+.user-chip{
+  margin-top:16px;display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.18);border-radius:12px;padding:8px 12px;
+  border:1px solid rgba(255,255,255,0.2);width:fit-content;
+}
+.user-av{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:#fff;flex-shrink:0;
+}
+.user-name{font-size:13px;font-weight:700;color:#fff;}
+
+/* Date picker tabs */
+.date-tabs{
+  display:flex;gap:8px;overflow-x:auto;padding:14px 18px;
+  scrollbar-width:none;-ms-overflow-style:none;
+  scroll-behavior:smooth;
+}
+.date-tabs::-webkit-scrollbar{display:none;}
+.date-tab{
+  flex-shrink:0;min-width:58px;padding:10px 8px;border-radius:16px;
+  border:1.5px solid transparent;cursor:pointer;text-align:center;
+  background:var(--fill);
+  backdrop-filter:blur(10px);
+  transition:all 0.2s cubic-bezier(0.34,1.4,0.64,1);
+}
+.date-tab:hover{transform:translateY(-2px);}
+.date-tab.sel{
+  background:rgba(0,113,227,0.15);
+  border-color:rgba(0,113,227,0.35);
+  box-shadow:0 4px 16px rgba(0,113,227,0.18);
+}
+.date-tab .dd{font-size:19px;font-weight:800;color:var(--label);line-height:1;}
+.date-tab .wd{font-size:10px;font-weight:600;color:var(--label3);margin-top:3px;text-transform:uppercase;letter-spacing:.04em;}
+.date-tab.sel .dd,.date-tab.sel .wd{color:var(--blue);}
+
+/* Sec title */
+.sec-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px 8px;
+}
+.sec-t{font-size:14px;font-weight:800;color:var(--label);letter-spacing:-.2px;}
+.sec-b{font-size:12px;color:var(--label3);font-weight:600;background:var(--fill);padding:3px 10px;border-radius:20px;}
+
+/* Slots grid */
+.slots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:4px 14px 16px;}
+.slot-btn{
+  border-radius:18px;padding:16px 6px;
+  cursor:pointer;text-align:center;
+  background:rgba(255,255,255,0.4);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.7);
+  box-shadow:0 2px 0 rgba(255,255,255,0.85) inset,0 6px 18px rgba(0,0,0,0.07);
+  transition:all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+[data-theme="dark"] .slot-btn{
+  background:rgba(255,255,255,0.07);
+  border-color:rgba(255,255,255,0.12);
+  box-shadow:0 2px 0 rgba(255,255,255,0.05) inset,0 6px 18px rgba(0,0,0,0.25);
+}
+.slot-btn:hover{transform:translateY(-4px)scale(1.04);box-shadow:0 2px 0 rgba(255,255,255,0.85) inset,0 14px 32px rgba(0,113,227,0.2);}
+.slot-btn:active{transform:scale(0.93);}
+.slot-time{font-size:20px;font-weight:800;color:var(--label);letter-spacing:-.5px;}
+.slot-lbl{font-size:10px;font-weight:600;color:var(--label4);margin-top:3px;}
+
+/* success */
+.success-card{
+  display:none;align-items:center;gap:14px;
+  padding:16px 20px;margin-bottom:14px;border-radius:var(--r-xl);
+  background:rgba(40,200,64,0.13);
+  border:1px solid rgba(40,200,64,0.3);
+  box-shadow:0 2px 0 rgba(255,255,255,0.7) inset;
+  animation:popIn .4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.suc-ico{
+  width:44px;height:44px;border-radius:15px;background:var(--green);
+  display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;
+  box-shadow:0 4px 16px rgba(40,200,64,0.4);
+}
+.no-slots{text-align:center;padding:30px;color:var(--label4);font-size:14px;}
+.no-slots .e{font-size:36px;margin-bottom:8px;}
+
+/* ─── ADMIN ─── */
+.admin-hero {
+  padding:26px 24px 22px;border-radius:var(--r-xl);margin-bottom:14px;
+  background:linear-gradient(145deg,rgba(255,149,0,0.75),rgba(255,59,48,0.72));
+  border:1px solid rgba(255,255,255,0.3);
+  box-shadow:0 2px 0 rgba(255,255,255,0.2) inset,0 24px 70px rgba(200,60,0,0.3);
+  position:relative;overflow:hidden;
+}
+.admin-hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,0.18),transparent);
+  border-radius:var(--r-xl) var(--r-xl) 50% 50%;pointer-events:none;
+}
+.admin-pill{
+  background:rgba(255,255,255,0.22);color:#fff;border:1px solid rgba(255,255,255,0.35);
+  font-size:10px;font-weight:800;padding:4px 12px;border-radius:20px;
+  letter-spacing:.08em;
+}
+
+/* Admin date select */
+.admin-date-row{display:flex;gap:8px;padding:12px 16px;align-items:center;}
+.admin-date-inp{
+  flex:1;background:var(--fill);border:1px solid var(--sep);
+  border-radius:var(--r-md);padding:10px 14px;
+  font-family:'Heebo',sans-serif;font-size:14px;font-weight:600;
+  color:var(--label);outline:none;transition:all .15s;
+}
+.admin-date-inp:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,149,0,.15);}
+
+/* Admin time row */
+.admin-row{display:flex;gap:8px;align-items:center;padding:6px 16px 12px;}
+.ios-time{
+  flex:1;background:var(--fill);border:1px solid var(--sep);
+  border-radius:var(--r-md);padding:10px 14px;
+  font-family:'Heebo',sans-serif;font-size:15px;font-weight:600;
+  color:var(--label);outline:none;text-align:center;transition:all .15s;
+}
+.ios-time:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.15);}
+.btn-add{
+  background:linear-gradient(180deg,var(--blue2),var(--blue));border:none;
+  border-radius:var(--r-md);padding:10px 16px;
+  font-family:'Heebo',sans-serif;font-size:14px;font-weight:700;color:#fff;
+  cursor:pointer;box-shadow:0 4px 14px rgba(0,113,227,.35);transition:all .12s;white-space:nowrap;
+}
+.btn-add:active{transform:scale(0.95);}
+
+/* slot chip */
+.chip-wrap{display:flex;flex-wrap:wrap;gap:7px;padding:8px 16px 14px;}
+.slot-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(0,113,227,0.1);border:1px solid rgba(0,113,227,0.2);
+  border-radius:10px;padding:5px 11px;
+  font-size:12px;font-weight:700;color:var(--blue);
+}
+.slot-chip button{background:none;border:none;cursor:pointer;color:var(--label4);font-size:17px;line-height:1;transition:color .1s;}
+.slot-chip button:hover{color:var(--red);}
+
+/* booking row */
+.bk-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:11px 18px;border-bottom:.5px solid var(--sep);
+  animation:rowIn .25s ease;
+}
+.bk-row:last-child{border-bottom:none;}
+.bk-num{
+  width:34px;height:34px;border-radius:10px;
+  background:rgba(0,113,227,0.1);border:1px solid rgba(0,113,227,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;color:var(--blue);flex-shrink:0;
+}
+.no-bk{text-align:center;padding:20px;color:var(--label4);font-size:13px;}
+.no-bk .e{font-size:24px;margin-bottom:5px;}
+
+/* ─── BUTTONS ─── */
+.btn-primary{
+  width:100%;border:none;border-radius:var(--r-lg);padding:15px 20px;
+  font-family:'Heebo',sans-serif;font-size:16px;font-weight:700;color:#fff;
+  cursor:pointer;letter-spacing:-.2px;
+  background:linear-gradient(180deg,#2090ff,#0071e3);
+  box-shadow:0 4px 22px rgba(0,113,227,.4),0 1px 0 rgba(255,255,255,.22) inset;
+  transition:all .15s;
+}
+.btn-primary:active{transform:scale(.97);filter:brightness(.93);}
+.btn-primary:disabled{opacity:.45;pointer-events:none;}
+
+.btn-sec{
+  width:100%;
+  background:rgba(255,255,255,.4);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid rgba(255,255,255,.7);border-radius:var(--r-lg);
+  padding:13px 20px;font-family:'Heebo',sans-serif;font-size:15px;font-weight:600;
+  color:var(--blue);cursor:pointer;
+  box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 4px 16px rgba(0,0,0,.07);
+  transition:all .15s;
+}
+[data-theme="dark"] .btn-sec{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);}
+.btn-sec:active{transform:scale(.97);}
+
+.btn-ghost{
+  background:none;border:none;
+  font-family:'Heebo',sans-serif;font-size:12px;font-weight:600;color:var(--red);
+  cursor:pointer;padding:5px 10px;border-radius:8px;transition:background .15s;
+}
+.btn-ghost:active{background:rgba(255,59,48,.1);}
+
+/* ─── TOAST ─── */
+#toast{
+  position:fixed;bottom:38px;left:50%;
+  transform:translateX(-50%)translateY(90px);
+  z-index:9999;opacity:0;pointer-events:none;
+  transition:transform .4s cubic-bezier(0.34,1.56,0.64,1),opacity .3s;
+}
+#toast.show{transform:translateX(-50%)translateY(0);opacity:1;}
+.toast-pill{
+  background:rgba(20,20,28,.88);
+  backdrop-filter:blur(32px)saturate(2);-webkit-backdrop-filter:blur(32px)saturate(2);
+  border-radius:99px;padding:12px 22px;
+  display:flex;align-items:center;gap:9px;
+  box-shadow:0 8px 40px rgba(0,0,0,.32),0 1px 0 rgba(255,255,255,.1) inset;
+  border:1px solid rgba(255,255,255,.1);
+}
+.toast-pill span{font-size:13px;font-weight:600;color:#fff;}
+
+/* ─── SMALL BITS ─── */
+.glass-card{border-radius:var(--r-xl);overflow:hidden;margin-bottom:14px;}
+.sec-lbl{padding:14px 18px 4px;font-size:11px;font-weight:800;color:var(--label3);text-transform:uppercase;letter-spacing:.07em;}
+.app-footer{text-align:center;padding:8px 0 10px;font-size:11px;color:var(--label4);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.88)translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rowIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+
+/* Admin filter badge */
+.filter-tabs{display:flex;gap:6px;padding:8px 16px;overflow-x:auto;scrollbar-width:none;}
+.filter-tab{
+  flex-shrink:0;padding:5px 14px;border-radius:20px;cursor:pointer;
+  font-size:12px;font-weight:700;color:var(--label3);background:var(--fill);
+  border:1px solid transparent;transition:all .2s;
+}
+.filter-tab.sel{background:rgba(255,149,0,.15);border-color:rgba(255,149,0,.3);color:var(--orange);}
+
+/* Date label in slot row */
+.bk-date{
+  display:inline-block;padding:2px 7px;border-radius:6px;
+  background:rgba(0,113,227,.1);color:var(--blue);
+  font-size:10px;font-weight:700;margin-right:6px;
+}
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<!-- THEME SWITCHER — LIQUID GLASS -->
+<div class="theme-switcher">
+  <button class="theme-btn active" id="btnLight" onclick="setTheme('light')">☀️</button>
+  <button class="theme-btn" id="btnDark"  onclick="setTheme('dark')">🌙</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast"><div class="toast-pill"><span id="toastIcon">✅</span><span id="toastMsg"></span></div></div>
+
+<div class="app">
+
+<!-- ╔═══════════════════════════════╗ -->
+<!-- ║  SCREEN 1 — SPLASH            ║ -->
+<!-- ╚═══════════════════════════════╝ -->
+<div id="screenSplash" class="screen active">
+  <div class="splash-wrap">
+    <div class="splash-logo">✂️</div>
+    <div class="splash-title">ברברשופ</div>
+    <div class="splash-sub">קביעת תור מהירה ונוחה<br/>ישירות מהטלפון שלך</div>
+
+    <div class="features-card glass">
+      <div class="feat-row">
+        <div class="feat-ico b">⚡</div>
+        <div class="feat-txt"><strong>קביעה מהירה</strong>בחר תאריך ושעה — תוך שניות</div>
+      </div>
+      <div class="feat-row">
+        <div class="feat-ico g">✅</div>
+        <div class="feat-txt"><strong>אישור מיידי</strong>קבל אישור + התראת WhatsApp</div>
+      </div>
+      <div class="feat-row">
+        <div class="feat-ico o">📅</div>
+        <div class="feat-txt"><strong>תאריכים גמישים</strong>בחר תאריך לשבוע הקרוב</div>
+      </div>
+      <div class="feat-row">
+        <div class="feat-ico p">🔒</div>
+        <div class="feat-txt"><strong>רישום מהיר</strong>שם וטלפון — זהו</div>
+      </div>
+    </div>
+
+    <button class="btn-primary" style="max-width:340px;margin-bottom:10px;" onclick="goToScreen('screenReg')">
+      קבע תור עכשיו ←
+    </button>
+    <button class="btn-sec" style="max-width:340px;" onclick="skipToMain()">
+      כבר נרשמת? כנס ←
+    </button>
+  </div>
+</div>
+
+<!-- ╔═══════════════════════════════╗ -->
+<!-- ║  SCREEN 2 — REGISTRATION     ║ -->
+<!-- ╚═══════════════════════════════╝ -->
+<div id="screenReg" class="screen">
+  <div class="reg-header">
+    <div class="reg-logo">✂️</div>
+    <div class="reg-title">הרשמה מהירה</div>
+    <div class="reg-sub">מלא פרטים לקביעת תור</div>
+  </div>
+
+  <div class="glass-card glass" style="padding:18px 18px 20px;">
+    <div class="field-group">
+      <div class="field-label">שם מלא</div>
+      <div class="field-wrap">
+        <div class="field-ico">👤</div>
+        <input id="regName" class="field-inp" type="text" placeholder="ישראל ישראלי" autocomplete="name"/>
+      </div>
+    </div>
+
+    <div class="field-group" id="phoneGroup">
+      <div class="field-label">טלפון</div>
+      <div class="field-wrap">
+        <div class="phone-prefix">🇮🇱 +972</div>
+        <input id="regPhone" class="field-inp" type="tel" placeholder="05X-XXXXXXX" autocomplete="tel" inputmode="numeric" maxlength="10"/>
+      </div>
+    </div>
+
+    <div style="margin-top:8px;">
+      <button class="btn-primary" onclick="submitReg()">הרשמה וקביעת תור ←</button>
+    </div>
+  </div>
+
+  <button class="btn-sec" onclick="goToScreen('screenSplash')">← חזרה</button>
+</div>
+
+<!-- ╔═══════════════════════════════╗ -->
+<!-- ║  SCREEN 3 — MAIN BOOKING     ║ -->
+<!-- ╚═══════════════════════════════╝ -->
+<div id="screenMain" class="screen">
+
+  <div class="app-hero">
+    <div class="hero-row">
+      <div>
+        <div class="hero-title">ברברשופ ✂️</div>
+        <div class="hero-sub">📍 בחר תאריך ושעה</div>
+      </div>
+      <div class="hero-ico">✂️</div>
+    </div>
+    <div class="user-chip" id="userChip">
+      <div class="user-av" id="userAv">?</div>
+      <span class="user-name" id="userName">אורח</span>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div id="successCard" class="success-card">
+    <div class="suc-ico">✅</div>
+    <div>
+      <div style="font-size:14px;font-weight:700;color:var(--green);">התור נקבע!</div>
+      <div id="successText" style="font-size:12px;color:var(--label3);margin-top:2px;"></div>
+    </div>
+  </div>
+
+  <!-- Date tabs -->
+  <div class="glass-card glass">
+    <div class="sec-row">
+      <span class="sec-t">בחר תאריך</span>
+      <span class="sec-b" id="selDateLabel"></span>
+    </div>
+    <div class="date-tabs" id="dateTabs"></div>
+  </div>
+
+  <!-- Slots -->
+  <div class="glass-card glass">
+    <div class="sec-row">
+      <span class="sec-t">שעות פנויות</span>
+      <span class="sec-b" id="slotCount"></span>
+    </div>
+    <div id="slotsGrid" class="slots-grid"></div>
+    <div id="noSlots" class="no-slots" style="display:none;">
+      <div class="e">😔</div>אין שעות פנויות לתאריך זה
+    </div>
+  </div>
+
+</div>
+
+<!-- ╔═══════════════════════════════╗ -->
+<!-- ║  SCREEN 4 — ADMIN            ║ -->
+<!-- ╚═══════════════════════════════╝ -->
+<div id="screenAdmin" class="screen">
+
+  <div class="admin-hero">
+    <div class="hero-row">
+      <div>
+        <div class="hero-title" style="color:#fff;">פאנל ניהול 🛠️</div>
+        <div class="hero-sub" style="color:rgba(255,255,255,.75);">ניהול תורים ושעות</div>
+      </div>
+      <span class="admin-pill">ADMIN</span>
+    </div>
+  </div>
+
+  <!-- Add slot -->
+  <div class="glass-card glass">
+    <div class="sec-lbl">הוסף שעה לתאריך</div>
+    <div class="admin-date-row">
+      <input id="adminDate" type="date" class="admin-date-inp"/>
+    </div>
+    <div class="admin-row">
+      <input id="newSlotTime" type="time" class="ios-time"/>
+      <button class="btn-add" onclick="addSlot()">+ הוסף</button>
+    </div>
+  </div>
+
+  <!-- Manage slots by date -->
+  <div class="glass-card glass">
+    <div class="sec-lbl">שעות לפי תאריך</div>
+    <div class="filter-tabs" id="adminDateFilter"></div>
+    <div id="adminSlotsWrap" class="chip-wrap"></div>
+    <div id="adminNoSlots" style="display:none;text-align:center;padding:14px;color:var(--label4);font-size:13px;">אין שעות לתאריך זה</div>
+  </div>
+
+  <!-- Bookings -->
+  <div class="glass-card glass">
+    <div class="sec-row">
+      <span class="sec-t">תורים קיימים</span>
+      <span class="sec-b" id="bookingCount"></span>
+    </div>
+    <div id="bookingsList"></div>
+    <div id="noBookings" class="no-bk" style="display:none;">
+      <div class="e">📭</div>אין תורים עדיין
+    </div>
+  </div>
+
+  <div style="margin-bottom:14px;">
+    <button class="btn-sec" onclick="logoutAdmin()">🚪 יציאה מניהול</button>
+  </div>
+</div>
+
+<div class="app-footer">שירות זה בתשלום | כל הזכויות שמורות © 2026</div>
+</div><!-- /app -->
+
+<script>
+// TELEGRAM MINI APP INIT
+const tg = window.Telegram?.WebApp;
+if(tg){ tg.ready(); tg.expand();
+  const tgUser = tg.initDataUnsafe?.user;
+  if(tgUser){
+    const tgName=[tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ');
+    if(tgName) setTimeout(()=>{document.getElementById('regName').value=tgName;},100);
+  }
+}
+
+// ════════════════════════════════════════════
+// TELEGRAM MINI APP INIT
+// ════════════════════════════════════════════
+const tg = window.Telegram?.WebApp;
+if(tg){
+  tg.ready();
+  tg.expand();
+  // Auto-fill name from Telegram profile if available
+  const tgUser = tg.initDataUnsafe?.user;
+  if(tgUser){
+    const tgName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
+    if(tgName) setTimeout(()=>{ document.getElementById('regName').value=tgName; },100);
+  }
+}
+
+// ════════════════════════════════════════════
+// THEME
+// ════════════════════════════════════════════
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme', t==='dark'?'dark':'');
+  document.getElementById('btnLight').classList.toggle('active',t==='light');
+  document.getElementById('btnDark').classList.toggle('active',t==='dark');
+  try{localStorage.setItem('bb_theme',t);}catch{}
+}
+(()=>{try{const s=localStorage.getItem('bb_theme');if(s)setTheme(s);}catch{}})();
+
+// ════════════════════════════════════════════
+// SCREENS
+// ════════════════════════════════════════════
+function goToScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ════════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════════
+let _tt=null;
+function toast(msg,icon='✅',hide=true){
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toastIcon').textContent=icon;
+  document.getElementById('toast').classList.add('show');
+  if(_tt)clearTimeout(_tt);
+  if(hide)_tt=setTimeout(()=>document.getElementById('toast').classList.remove('show'),3300);
+}
+
+// ════════════════════════════════════════════
+// ADMIN HASH (SHA-256 of "476752")
+// ════════════════════════════════════════════
+const ADMIN_HASH='8732578c0ee9f91e577bf8b5215d294c574147769312b3a43d5f10d9f5fe1d45';
+async function hashStr(s){
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+// ════════════════════════════════════════════
+// JSONBIN
+// ════════════════════════════════════════════
+const BIN_ID='69c391f6c3097a1dd559d814';
+const API_KEY='$2a$10$v1/7vM1rC5XtblIbZvXcCuiIdILBf7pbbjI/v5PgnjpvDdmDjPtiW';
+const BIN_URL=`https://api.jsonbin.io/v3/b/${BIN_ID}`;
+const HDR={'Content-Type':'application/json','X-Access-Key':API_KEY,'X-Bin-Versioning':'false'};
+
+// state.slots = { "2026-03-26": ["10:00","11:30"], ... }
+let state={slots:{},bookings:[],counter:0};
+let currentUser={name:'',phone:''};
+let selectedDate='';
+let adminViewDate='';
+
+async function loadFromCloud(){
+  const r=await fetch(BIN_URL,{headers:{'X-Access-Key':API_KEY}});
+  if(!r.ok)throw new Error(`GET ${r.status}`);
+  const d=await r.json();
+  if(!d.record)throw new Error('no record');
+  return d.record;
+}
+async function saveToCloud(){
+  const r=await fetch(BIN_URL,{method:'PUT',headers:HDR,body:JSON.stringify({slots:state.slots,bookings:state.bookings,counter:state.counter})});
+  if(!r.ok){const t=await r.text();throw new Error(`PUT ${r.status}: ${t}`);}
+}
+
+function getLocalBooked(){try{return JSON.parse(localStorage.getItem('bb_booked')||'false');}catch{return false;}}
+function setLocalBooked(v){try{localStorage.setItem('bb_booked',JSON.stringify(v));}catch{}}
+
+// ════════════════════════════════════════════
+// ISRAEL TIME HELPERS
+// ════════════════════════════════════════════
+function getNowIsrael(){
+  const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  return `${p.find(x=>x.type==='hour').value}:${p.find(x=>x.type==='minute').value}`;
+}
+function getTodayIsrael(){
+  return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date());
+}
+
+async function cleanOldSlots(){
+  const todayStr=getTodayIsrael();
+  const nowTime=getNowIsrael();
+  let changed=false;
+  for(const d of Object.keys(state.slots)){
+    if(d<todayStr){delete state.slots[d];changed=true;}
+    else if(d===todayStr){
+      const before=state.slots[d].length;
+      state.slots[d]=state.slots[d].filter(t=>t>nowTime);
+      if(!state.slots[d].length){delete state.slots[d];}
+      if(state.slots[d]?.length!==before)changed=true;
+    }
+  }
+  if(changed){try{await saveToCloud();}catch{}}
+}
+
+// ════════════════════════════════════════════
+// GENERATE 7-DAY DATE TABS
+// ════════════════════════════════════════════
+const HE_DAYS=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','שב׳'];
+const HE_MONTHS=['ינו','פבר','מרץ','אפר','מאי','יונ','יול','אוג','ספט','אוק','נוב','דצמ'];
+
+function buildDateTabs(){
+  const wrap=document.getElementById('dateTabs');
+  wrap.innerHTML='';
+  const today=getTodayIsrael();
+  const dates=[];
+  for(let i=0;i<7;i++){
+    const d=new Date(today);
+    d.setDate(d.getDate()+i);
+    dates.push(d);
+  }
+  dates.forEach((d,i)=>{
+    const iso=d.toISOString().split('T')[0];
+    const day=d.getDate();
+    const wd=HE_DAYS[d.getDay()];
+    const mon=HE_MONTHS[d.getMonth()];
+    const el=document.createElement('div');
+    el.className='date-tab'+(i===0?' sel':'');
+    el.innerHTML=`<div class="dd">${day}</div><div class="wd">${wd} ${mon}</div>`;
+    el.onclick=()=>selectDate(iso,el);
+    wrap.appendChild(el);
+    if(i===0)selectDate(iso,el,true);
+  });
+}
+
+function selectDate(iso,el,silent){
+  selectedDate=iso;
+  document.querySelectorAll('.date-tab').forEach(t=>t.classList.remove('sel'));
+  el.classList.add('sel');
+  const d=new Date(iso+'T00:00:00');
+  document.getElementById('selDateLabel').textContent=`${d.getDate()} ${HE_MONTHS[d.getMonth()]}`;
+  renderSlots();
+}
+
+// ════════════════════════════════════════════
+// RENDER SLOTS
+// ════════════════════════════════════════════
+function renderSlots(){
+  const grid=document.getElementById('slotsGrid');
+  const none=document.getElementById('noSlots');
+  const cnt=document.getElementById('slotCount');
+  const slots=(state.slots[selectedDate]||[]).slice().sort();
+  cnt.textContent=slots.length?`${slots.length} שעות`:'';
+  if(!slots.length){grid.innerHTML='';none.style.display='block';return;}
+  none.style.display='none';
+  grid.innerHTML=slots.map(t=>`
+    <button class="slot-btn" onclick="bookSlot('${t}')">
+      <div class="slot-time">${t}</div>
+      <div class="slot-lbl">פנוי</div>
+    </button>`).join('');
+}
+
+// ════════════════════════════════════════════
+// REGISTRATION
+// ════════════════════════════════════════════
+function submitReg(){
+  const name=document.getElementById('regName').value.trim();
+  const phone=document.getElementById('regPhone').value.trim();
+  if(!name){toast('נא להזין שם','⚠️');return;}
+
+  hashStr(name).then(h=>{
+    if(h===ADMIN_HASH){
+      // Admin — no phone required
+      document.getElementById('regName').value='';
+      document.getElementById('regPhone').value='';
+      goToScreen('screenAdmin');
+      renderAdmin();
+      toast('ברוך הבא, אדמין 👋','🔐');
+      return;
+    }
+    // Regular user — phone required
+    if(!phone||phone.length<9){toast('נא להזין טלפון תקין','⚠️');return;}
+    currentUser={name,phone};
+    try{localStorage.setItem('bb_user',JSON.stringify(currentUser));}catch{}
+    applyUser();
+    buildDateTabs();
+    goToScreen('screenMain');
+  });
+}
+
+function skipToMain(){
+  try{
+    const saved=JSON.parse(localStorage.getItem('bb_user')||'null');
+    if(saved&&saved.name){
+      currentUser=saved;
+      applyUser();
+      buildDateTabs();
+      goToScreen('screenMain');
+      return;
+    }
+  }catch{}
+  goToScreen('screenReg');
+}
+
+function applyUser(){
+  document.getElementById('userAv').textContent=currentUser.name?currentUser.name[0]:'?';
+  document.getElementById('userName').textContent=currentUser.name||'אורח';
+}
+
+// ════════════════════════════════════════════
+// BOOK SLOT
+// ════════════════════════════════════════════
+function setLoading(on){
+  document.querySelectorAll('.slot-btn,.btn-primary').forEach(b=>b.disabled=on);
+}
+
+async function bookSlot(time){
+  if(!currentUser.name){toast('נא להרשם תחילה','⚠️');return;}
+  if(getLocalBooked()){toast('כבר קבעת תור ממכשיר זה','🚫');return;}
+
+  setLoading(true);
+  toast('שומר תור...','⏳',false);
+  try{
+    const fresh=await loadFromCloud();
+    state=mergeState(fresh);
+    const slots=state.slots[selectedDate]||[];
+    if(!slots.includes(time)){toast('שעה זו כבר נלקחה 😔','⚠️');renderSlots();return;}
+    state.slots[selectedDate]=slots.filter(s=>s!==time);
+    if(!state.slots[selectedDate].length)delete state.slots[selectedDate];
+    state.counter++;
+    const b={id:state.counter,name:currentUser.name,phone:currentUser.phone,time,date:selectedDate};
+    state.bookings.push(b);
+    await saveToCloud();
+    setLocalBooked(true);
+    const dateDisp=new Date(selectedDate+'T00:00:00');
+    const dateStr=`${dateDisp.getDate()} ${HE_MONTHS[dateDisp.getMonth()]}`;
+    document.getElementById('successText').textContent=`№${b.id} | ${b.name} | ${dateStr} בשעה ${b.time}`;
+    document.getElementById('successCard').style.display='flex';
+    renderSlots();
+    await sendTelegramNotification(b,dateStr);
+  }catch{toast('שגיאת חיבור, נסה שוב','⚠️');}
+  finally{setLoading(false);}
+}
+
+function mergeState(d){
+  return{
+    slots: (d&&typeof d.slots==='object'&&!Array.isArray(d.slots))?d.slots:{},
+    bookings: Array.isArray(d&&d.bookings)?d.bookings:[],
+    counter: typeof d?.counter==='number'?d.counter:0
+  };
+}
+
+// ════════════════════════════════════════════
+// TELEGRAM BOT NOTIFICATION
+// ════════════════════════════════════════════
+// HOW TO SET UP:
+// 1. Open Telegram → search @BotFather → /newbot → follow steps → copy TOKEN
+// 2. Open your new bot → send /start
+// 3. Open: https://api.telegram.org/bot<TOKEN>/getUpdates
+// 4. Find "chat":{"id": XXXX} — that's your CHAT_ID
+const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';  // ← paste your token
+const TG_CHAT_ID   = 'YOUR_CHAT_ID_HERE';    // ← paste your chat id
+
+async function sendTelegramNotification(b, dateStr){
+  if(TG_BOT_TOKEN==='YOUR_BOT_TOKEN_HERE'||TG_CHAT_ID==='YOUR_CHAT_ID_HERE') return;
+  const text =
+    `✂️ *הזמנה חדשה — ברברשופ*\n` +
+    `━━━━━━━━━━━━━━\n` +
+    `📋 №${b.id}\n` +
+    `👤 שם: ${b.name}\n` +
+    `📱 טל׳: ${b.phone||'—'}\n` +
+    `📅 תאריך: ${dateStr}\n` +
+    `⏰ שעה: ${b.time}\n` +
+    `━━━━━━━━━━━━━━`;
+  try{
+    await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({chat_id:TG_CHAT_ID,text,parse_mode:'Markdown'})
+    });
+    toast('נשלח עדכון לטלגרם','📩');
+  }catch(e){console.warn('Telegram notify failed:',e);}
+}
+
+// ════════════════════════════════════════════
+// ADMIN
+// ════════════════════════════════════════════
+function logoutAdmin(){goToScreen('screenMain');toast('יצאת מהניהול','ℹ️');}
+
+function renderAdmin(){
+  // Date filter chips
+  const dates=[...new Set(Object.keys(state.slots).sort())];
+  const filterWrap=document.getElementById('adminDateFilter');
+  if(!adminViewDate||!dates.includes(adminViewDate))adminViewDate=dates[0]||'';
+  filterWrap.innerHTML=dates.map(d=>{
+    const dd=new Date(d+'T00:00:00');
+    const label=`${dd.getDate()} ${HE_MONTHS[dd.getMonth()]}`;
+    return `<div class="filter-tab${d===adminViewDate?' sel':''}" onclick="setAdminDate('${d}',this)">${label}</div>`;
+  }).join('')||'<span style="color:var(--label4);font-size:12px;padding:0 4px;">אין תאריכים</span>';
+
+  renderAdminSlots();
+
+  // Bookings
+  const list=document.getElementById('bookingsList');
+  const none=document.getElementById('noBookings');
+  const cnt=document.getElementById('bookingCount');
+  cnt.textContent=state.bookings.length?`${state.bookings.length} תורים`:'';
+  if(!state.bookings.length){list.innerHTML='';none.style.display='block';return;}
+  none.style.display='none';
+  list.innerHTML=[...state.bookings].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(b=>{
+    const dd=new Date(b.date+'T00:00:00');
+    const dateStr=`${dd.getDate()} ${HE_MONTHS[dd.getMonth()]}`;
+    return`<div class="bk-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="bk-num">№${b.id}</div>
+        <div>
+          <div style="font-size:15px;font-weight:600;color:var(--label);">${b.name}</div>
+          <div style="font-size:11px;color:var(--label3);">
+            <span class="bk-date">${dateStr}</span>${b.time}${b.phone?` · ${b.phone}`:''}
+          </div>
+        </div>
+      </div>
+      <button class="btn-ghost" onclick="cancelBooking(${b.id})">ביטול</button>
+    </div>`;
+  }).join('');
+}
+
+function setAdminDate(d,el){
+  adminViewDate=d;
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('sel'));
+  el.classList.add('sel');
+  renderAdminSlots();
+}
+
+function renderAdminSlots(){
+  const wrap=document.getElementById('adminSlotsWrap');
+  const none=document.getElementById('adminNoSlots');
+  if(!adminViewDate||!state.slots[adminViewDate]||!state.slots[adminViewDate].length){
+    wrap.innerHTML='';none.style.display='block';return;
+  }
+  none.style.display='none';
+  wrap.innerHTML=state.slots[adminViewDate].slice().sort().map(t=>`
+    <div class="slot-chip">${t}
+      <button onclick="removeSlot('${adminViewDate}','${t}')" title="מחק">×</button>
+    </div>`).join('');
+}
+
+async function addSlot(){
+  const date=document.getElementById('adminDate').value;
+  const time=document.getElementById('newSlotTime').value;
+  if(!date){toast('אנא בחר תאריך','⚠️');return;}
+  if(!time){toast('אנא בחר שעה','⚠️');return;}
+  if(!state.slots[date])state.slots[date]=[];
+  if(state.slots[date].includes(time)){toast('שעה זו כבר קיימת','⚠️');return;}
+  state.slots[date].push(time);
+  try{
+    await saveToCloud();
+    adminViewDate=date;
+    renderAdmin();
+    renderSlots();
+    toast(`שעה ${time} ב-${date} נוספה`,'✅');
+  }catch{toast('שגיאת שמירה','⚠️');}
+}
+
+async function removeSlot(date,time){
+  if(!state.slots[date])return;
+  state.slots[date]=state.slots[date].filter(s=>s!==time);
+  if(!state.slots[date].length)delete state.slots[date];
+  try{await saveToCloud();renderAdmin();renderSlots();toast(`שעה ${time} הוסרה`,'ℹ️');}
+  catch{toast('שגיאת שמירה','⚠️');}
+}
+
+async function cancelBooking(id){
+  const b=state.bookings.find(x=>x.id===id);
+  if(!b)return;
+  if(!state.slots[b.date])state.slots[b.date]=[];
+  if(!state.slots[b.date].includes(b.time))state.slots[b.date].push(b.time);
+  state.bookings=state.bookings.filter(x=>x.id!==id);
+  try{
+    await saveToCloud();
+    setLocalBooked(false);
+    renderAdmin();renderSlots();
+    toast(`תור №${id} בוטל`,'ℹ️');
+  }catch{toast('שגיאת שמירה','⚠️');}
+}
+
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+const DEFAULT={slots:{},bookings:[],counter:0};
+
+(async()=>{
+  // Set admin date input default
+  document.getElementById('adminDate').value=getTodayIsrael();
+
+  try{
+    let loaded;
+    try{loaded=await loadFromCloud();}
+    catch{
+      state={...DEFAULT};
+      await saveToCloud();
+      loaded={...DEFAULT};
+    }
+    state=mergeState(loaded);
+    await cleanOldSlots();
+
+    // Try restore user from localStorage
+    try{
+      const saved=JSON.parse(localStorage.getItem('bb_user')||'null');
+      if(saved&&saved.name){currentUser=saved;applyUser();}
+    }catch{}
+
+    buildDateTabs();
+
+    // If already booked, show banner
+    if(getLocalBooked()&&state.bookings.length){
+      const last=state.bookings[state.bookings.length-1];
+      const dd=new Date(last.date+'T00:00:00');
+      const dateStr=`${dd.getDate()} ${HE_MONTHS[dd.getMonth()]}`;
+      document.getElementById('successText').textContent=`№${last.id} | ${last.name} | ${dateStr} בשעה ${last.time}`;
+      document.getElementById('successCard').style.display='flex';
+    }
+
+    setInterval(async()=>{await cleanOldSlots();buildDateTabs();},60_000);
+  }catch(e){
+    toast('שגיאת טעינה','⚠️');
+    console.error(e);
+  }
+})();
+</script>
+</body>
+</html>
